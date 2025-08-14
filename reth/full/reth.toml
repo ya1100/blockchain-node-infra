@@ -1,0 +1,56 @@
+# reth.toml — Full (pruned) node tuned for latest-block workflows + SSD/HDD split
+# Most settings live here; the start script only passes --full and datadir paths.
+
+########################################
+# Network / P2P
+########################################
+[network]
+port = 30303
+max_peers = 100
+
+########################################
+# HTTP JSON-RPC
+########################################
+[http]
+enabled = true
+addr = "127.0.0.1"
+port = 8545
+apis = ["eth", "net", "web3", "txpool"]
+
+########################################
+# WebSocket JSON-RPC
+########################################
+[ws]
+enabled = true
+addr = "127.0.0.1"
+port = 8546
+apis = ["eth", "net", "web3", "txpool"]
+
+########################################
+# Engine / Auth RPC (for CL, optional)
+########################################
+[authrpc]
+enabled = true
+addr = "127.0.0.1"
+port = 8551
+jwtsecret = "/Users/yanniquendingwan/secrets/jwt.hex"
+
+########################################
+# Pruning (extra-aggressive for “latest-only” use cases)
+########################################
+[prune]
+# Keep only what’s needed for head-following and fresh state queries.
+# If your build complains about any key, comment it out and restart.
+sender_recovery   = "full"
+account_history   = "full"
+storage_history   = "full"
+transaction_lookup= "full"
+# receipts        = "full"   # uncomment if you never query old receipts
+
+########################################
+# Logging
+########################################
+[logging]
+# Reth logs to stdout; we’ll redirect in the start script to your logs dir.
+# You can also set per-module levels here if desired.
+# level = "info"
