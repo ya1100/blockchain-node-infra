@@ -9,6 +9,10 @@ JWT_SECRET="/Users/yanniquendingwan/secrets/jwt.hex"
 NETWORK="mainnet"
 DEBUG_LEVEL="info"
 
+# Explicit mainnet ports (document defaults)
+HTTP_ADDR="127.0.0.1"; HTTP_PORT="5052"
+P2P_PORT="9000"
+
 mkdir -p "$DATA_DIR" "$LOG_DIR" "$(dirname "$JWT_SECRET")"
 
 ### Ensure JWT exists
@@ -26,36 +30,37 @@ if command -v caffeinate >/dev/null 2>&1; then CAFFEINATE="caffeinate -dimsu"; f
 
 LIGHTHOUSE_BIN="$HOME/.cargo/bin/lighthouse"
 
-### Pull latest stable branch and build if missing
-if [ ! -d "$REPO_DIR/.git" ]; then
-  echo "[i] Cloning Lighthouse repository..."
-  git clone https://github.com/sigp/lighthouse.git "$REPO_DIR"
-fi
+### Pull latest stable branch and update
+#if [ ! -d "$REPO_DIR/.git" ]; then
+#  echo "[i] Cloning Lighthouse repository..."
+#  git clone https://github.com/sigp/lighthouse.git "$REPO_DIR"
+#fi
 
 echo "[i] Updating Lighthouse to latest stable version..."
 PREV_DIR="$PWD"
-cd "$REPO_DIR/lighthouse"
+cd "$REPO_DIR"
 git fetch origin
 git checkout stable
-git pull origin stable
-#make  # optional: only uncomment if you want rebuild here
+git pull --ff-only origin stable
 cd "$PREV_DIR"
 
-### Stop Lighthouse if running
-echo "[i] Stopping any running Lighthouse instance..."
-pkill -f "lighthouse bn" || true
+### Stop only mainnet BN (avoid killing Sepolia)
+echo "[i] Stopping any running Lighthouse BN for $NETWORK …"
+pkill -f "lighthouse bn.*--network $NETWORK" || true
 sleep 3
 
 ### Checkpoint URL
 CHECKPOINT_URL="https://mainnet.checkpoint.sigp.io"
 
 ### Start Lighthouse beacon node
-echo "[i] Starting Lighthouse beacon node with optimized settings..."
+echo "[i] Starting Lighthouse beacon node (Mainnet)…"
 echo "[i]   network     : $NETWORK"
-echo "[i]   datadir     : $DATA_DIR"
+echo "[i]   datadir     : $DATA_DIR/$NETWORK"
 echo "[i]   jwt         : $JWT_SECRET"
 echo "[i]   checkpoint  : $CHECKPOINT_URL"
-echo "[i]   logs        : $LOG_DIR/lighthouse.out"
+echo "[i]   REST        : http://$HTTP_ADDR:$HTTP_PORT"
+echo "[i]   P2P port    : $P2P_PORT"
+echo "[i]   logs        : $LOG_DIR/lighthouse-$NETWORK.out"
 
 nohup $CAFFEINATE "$LIGHTHOUSE_BIN" bn \
   --network "$NETWORK" \
@@ -66,8 +71,12 @@ nohup $CAFFEINATE "$LIGHTHOUSE_BIN" bn \
   --prune-payloads true \
   --disable-deposit-contract-sync \
   --debug-level "$DEBUG_LEVEL" \
-  > "$LOG_DIR/lighthouse.out" 2>&1 &
+  --http \
+  --http-address "$HTTP_ADDR" \
+  --http-port "$HTTP_PORT" \
+  --port "$P2P_PORT" \
+  > "$LOG_DIR/lighthouse-$NETWORK.out" 2>&1 &
 
 PID=$!
-echo "[i] Lighthouse PID: $PID"
-echo "[i] Tail logs with: tail -f \"$LOG_DIR/lighthouse.out\""
+echo "[i] Lighthouse ($NETWORK) PID: $PID"
+echo "[i] Tail logs with: tail -f \"$LOG_DIR/lighthouse-$NETWORK.out\""
