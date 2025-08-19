@@ -19,20 +19,20 @@ block_interval = 5
 [prune.segments]
 # Keep only a recent window of sender recovery / history data.
 # (distance = keep last N blocks)
-sender_recovery = { distance = 20_000 }
-account_history = { distance = 20_000 }
-storage_history = { distance = 20_000 }
+sender_recovery = { distance = 20_064 }
+account_history = { distance = 20_064 }
+storage_history = { distance = 20_064 }
 
 # Keep only recent receipts/logs (needed to confirm fresh snipes).
 # Choose a distance you’re comfortable with; 100k ≈ ~2 weeks.
-receipts = { distance = 20_000 }
+receipts = { distance = 20_064 }
 
 # Transaction lookup: prune by distance to save space.
 # You'll still get getTransactionByHash for recent txs (within the window).
-transaction_lookup = { distance = 20_000 }
+transaction_lookup = { distance = 20_064 }
 
 # Bodies: prune aggressively; pre-merge bodies can go.
-bodies = { distance = 20_000 }
+bodies = { distance = 20_064 }
 
 # IMPORTANT: Leave transaction_lookup UNPRUNED so eth_getTransactionByHash
 # still works reliably for recent transactions you care about.
