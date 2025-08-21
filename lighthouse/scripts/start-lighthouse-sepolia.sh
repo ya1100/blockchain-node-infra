@@ -3,7 +3,8 @@ set -euo pipefail
 
 ### Paths (edit if needed)
 REPO_DIR="/Users/yanniquendingwan/Ethereum/lighthouse"
-DATA_DIR="/Users/yanniquendingwan/Ethereum/data/lighthouse"   # SSD (we'll nest by network)
+#DATA_DIR="/Users/yanniquendingwan/Ethereum/data/lighthouse"   # SSD (we'll nest by network)
+DATA_DIR="/Volumes/SeagateHDD1/lighthouse-mainnet"   # SSD (we'll nest by network)
 LOG_DIR="/Users/yanniquendingwan/Ethereum/logs/lighthouse"
 JWT_SECRET="/Users/yanniquendingwan/secrets/jwt.hex"
 NETWORK="sepolia"

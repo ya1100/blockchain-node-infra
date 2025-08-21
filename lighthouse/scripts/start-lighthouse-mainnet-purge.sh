@@ -10,9 +10,13 @@ JWT_SECRET="/Users/yanniquendingwan/secrets/jwt.hex"
 NETWORK="mainnet"
 DEBUG_LEVEL="info"
 
+# Execution (Engine API) endpoint used by Lighthouse -> Reth (Mainnet)
+EXEC_ENDPOINT="${EXEC_ENDPOINT:-http://localhost:8551}"
+
 # Explicit mainnet ports (document defaults)
-HTTP_ADDR="127.0.0.1"; HTTP_PORT="5052"
-P2P_PORT="9000"
+HTTP_ADDR="127.0.0.1"; HTTP_PORT="5052" # REST (mainnet uses 5052)
+P2P_PORT="9000"                         # libp2p TCP/UDP + discv5
+QUIC_PORT="9011"                        # QUIC UDP (mainnet commonly on 9001)
 
 mkdir -p "$DATA_DIR" "$LOG_DIR" "$(dirname "$JWT_SECRET")"
 
@@ -47,16 +51,16 @@ sleep 3
 
 ### --- Purge/Cleanup logic (runs before start) ---
 # Control via env:
-#   THRESHOLD_GB: purge if beacon dir > this size (default 20 GB)
+#   THRESHOLD_GB: purge if beacon dir > this size (default 50 GB)
 #   FORCE_PURGE=true: force purge regardless of size
-THRESHOLD_GB="${THRESHOLD_GB:-20}"
+THRESHOLD_GB="${THRESHOLD_GB:-50}"
 FORCE_PURGE="${FORCE_PURGE:-false}"
 
 BEACON_DIR="$DATA_DIR/$NETWORK/beacon"
 if [ -d "$BEACON_DIR" ]; then
   SIZE_GB="$(du -sk "$BEACON_DIR" | awk '{printf "%.0f", $1/1024/1024}')"  # size in whole GB
   echo "[i] Beacon dir: $BEACON_DIR — size: ${SIZE_GB} GB (threshold: ${THRESHOLD_GB} GB)"
-  if [ "$FORCE_PURGE" = "true" ] || [ "${SIZE_GB:-0}" -gt "${THRESHOLD_GB:-20}" ]; then
+  if [ "$FORCE_PURGE" = "true" ] || [ "${SIZE_GB:-0}" -gt "${THRESHOLD_GB:-50}" ]; then
     echo "[i] Purging beacon DB (checkpoint-sync will rebuild quickly)…"
     rm -rf "$BEACON_DIR"
     mkdir -p "$BEACON_DIR"
@@ -69,19 +73,21 @@ fi
 CHECKPOINT_URL="https://mainnet.checkpoint.sigp.io"
 
 ### Start Lighthouse beacon node
+LOG_FILE="$LOG_DIR/lighthouse-$NETWORK.out"
 echo "[i] Starting Lighthouse beacon node (Mainnet)…"
 echo "[i]   network     : $NETWORK"
 echo "[i]   datadir     : $DATA_DIR/$NETWORK"
+echo "[i]   exec EP     : $EXEC_ENDPOINT"
 echo "[i]   jwt         : $JWT_SECRET"
 echo "[i]   checkpoint  : $CHECKPOINT_URL"
 echo "[i]   REST        : http://$HTTP_ADDR:$HTTP_PORT"
-echo "[i]   P2P port    : $P2P_PORT"
-echo "[i]   logs        : $LOG_DIR/lighthouse-$NETWORK.out"
+echo "[i]   P2P TCP/UDP : $P2P_PORT   | QUIC UDP: $QUIC_PORT"
+echo "[i]   logs        : $LOG_FILE"
 
 nohup $CAFFEINATE "$LIGHTHOUSE_BIN" bn \
   --network "$NETWORK" \
   --datadir "$DATA_DIR/$NETWORK" \
-  --execution-endpoint http://localhost:8551 \
+  --execution-endpoint "$EXEC_ENDPOINT" \
   --execution-jwt "$JWT_SECRET" \
   --checkpoint-sync-url "$CHECKPOINT_URL" \
   --prune-payloads true \
@@ -91,12 +97,14 @@ nohup $CAFFEINATE "$LIGHTHOUSE_BIN" bn \
   --http-address "$HTTP_ADDR" \
   --http-port "$HTTP_PORT" \
   --port "$P2P_PORT" \
-  > "$LOG_DIR/lighthouse-$NETWORK.out" 2>&1 &
+  --discovery-port "$P2P_PORT" \
+  --quic-port "$QUIC_PORT" \
+  > "$LOG_FILE" 2>&1 &
 
 PID=$!
 echo "[i] Lighthouse ($NETWORK) PID: $PID"
-echo "[i] Tail logs with: tail -f \"$LOG_DIR/lighthouse-$NETWORK.out\""
+echo "[i] Tail logs with: tail -f \"$LOG_FILE\""
 
-FORCE_PURGE=true ./start-lighthouse-mainnet-purge.sh
+#FORCE_PURGE=true ./start-lighthouse-mainnet-purge.sh
 #THRESHOLD_GB=12 ./start-lighthouse-mainnet-purge.sh
 #./start-lighthouse-mainnet-purge.sh

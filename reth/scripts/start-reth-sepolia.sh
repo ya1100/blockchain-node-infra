@@ -5,7 +5,8 @@ set -euo pipefail
 REPO_DIR="/Users/yanniquendingwan/blockchain/blockchain-node-infra/reth"
 PRUNE_CONFIG="$REPO_DIR/config/reth-sepolia.toml"   # optional; used if present
 
-SSD_DIR="/Users/yanniquendingwan/Ethereum/data/sepolia/reth"   # hot DB on internal SSD
+#SSD_DIR="/Users/yanniquendingwan/Ethereum/data/sepolia/reth"   # hot DB on internal SSD
+SSD_DIR="/Volumes/SeagateHDD1/reth-db-sepolia"   # hot DB on internal HDD
 HDD_STATIC="/Volumes/SeagateHDD1/reth-static-sepolia"          # immutable static files on HDD
 LOG_DIR="/Users/yanniquendingwan/Ethereum/logs/reth"
 JWT_SECRET="/Users/yanniquendingwan/secrets/jwt.hex"

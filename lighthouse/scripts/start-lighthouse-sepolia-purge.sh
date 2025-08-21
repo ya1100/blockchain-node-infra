@@ -4,7 +4,6 @@ set -euo pipefail
 ### Paths (edit if needed)
 REPO_DIR="/Users/yanniquendingwan/Ethereum/lighthouse"
 # HDD example (kept for reference): /Volumes/SeagateHDD1/lighthouse-sepolia
-# DB should live on SSD for reliability + speed.
 DATA_DIR="/Users/yanniquendingwan/Ethereum/data/lighthouse"   # SSD (we'll nest by network)
 LOG_DIR="/Users/yanniquendingwan/Ethereum/logs/lighthouse"
 JWT_SECRET="/Users/yanniquendingwan/secrets/jwt.hex"
@@ -12,7 +11,6 @@ NETWORK="sepolia"
 DEBUG_LEVEL="info"
 
 # Execution (Engine API) endpoint used by Lighthouse -> Reth (Sepolia)
-# Override by exporting EXEC_ENDPOINT before running if needed.
 EXEC_ENDPOINT="${EXEC_ENDPOINT:-http://localhost:18551}"
 
 # Sepolia-specific ports to avoid mainnet collisions
@@ -81,6 +79,7 @@ echo "[i] Starting Lighthouse beacon node (Sepolia)…"
 echo "[i]   network     : $NETWORK"
 echo "[i]   datadir     : $DATA_DIR/$NETWORK"
 echo "[i]   exec EP     : $EXEC_ENDPOINT"
+echo "[i]   jwt         : $JWT_SECRET"
 echo "[i]   checkpoint  : $CHECKPOINT_URL"
 echo "[i]   REST        : http://$HTTP_ADDR:$HTTP_PORT"
 echo "[i]   P2P TCP/UDP : $P2P_PORT   | QUIC UDP: $QUIC_PORT"
@@ -110,5 +109,3 @@ echo "[i] Tail logs with: tail -f \"$LOG_FILE\""
 #FORCE_PURGE=true ./start-lighthouse-sepolia-purge.sh
 #THRESHOLD_GB=12 ./start-lighthouse-sepolia-purge.sh
 #./start-lighthouse-sepolia-purge.sh
-
-#Can i have a bulletproof crontab scripts which i can schedule on my mac to run every 4 hours to check the size of my sephalia lighthouse and if it's more than 15G then we purge and restart. what do you think?

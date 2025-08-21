@@ -22,8 +22,7 @@ THRESHOLD_GB="${THRESHOLD_GB:-15}"
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 # Optional log file
-#LOGFILE="/Users/yanniquendingwan/Library/Logs/lh-sepolia-trim.log"
-LOGFILE="/Users/yanniquendingwan/Ethereum/logs/lh-sepolia-trim.log"
+LOGFILE="/Users/yanniquendingwan/Ethereum/logs/lighthouse/lh-sepolia-trim.log"
 
 # Lock dir (prevents overlapping runs)
 LOCKDIR="/tmp/lh-sepolia-trim.lock"
@@ -98,4 +97,4 @@ done
 log "WARN: REST did not respond within 60s; check logs at /Users/yanniquendingwan/Ethereum/logs/lighthouse/lighthouse-${NETWORK}.out"
 exit 0
 
-0 */2 * * * /bin/bash -lc '/Users/yanniquendingwan/blockchain/blockchain-node-infra/lighthouse/scripts/lh-sepolia-trim.sh >> /Users/yanniquendingwan/Ethereum/logs/lh-sepolia-trim.cron.log 2>&1'
+#0 */2 * * * /bin/bash -lc '/Users/yanniquendingwan/blockchain/blockchain-node-infra/lighthouse/scripts/lh-sepolia-trim.sh >> /Users/yanniquendingwan/Ethereum/logs/lh-sepolia-trim.cron.log 2>&1'
