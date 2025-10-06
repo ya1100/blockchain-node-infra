@@ -5,7 +5,8 @@ set -euo pipefail
 REPO_DIR="/Users/yanniquendingwan/blockchain/blockchain-node-infra/reth"
 PRUNE_CONFIG="$REPO_DIR/config/reth-mainnet.toml"
 
-SSD_DIR="/Users/yanniquendingwan/Ethereum/data/reth"         # hot DB on internal SSD
+#SSD_DIR="/Users/yanniquendingwan/Ethereum/data/reth"         # hot DB on internal SSD
+SSD_DIR="/Volumes/SamsungSSD990PRO/Ethereum/reth-mainnet"         # hot DB on external SSD
 HDD_STATIC="/Volumes/SeagateHDD1/reth-static"                # immutable static files on HDD
 LOG_DIR="/Users/yanniquendingwan/Ethereum/logs/reth"
 JWT_SECRET="/Users/yanniquendingwan/secrets/jwt.hex"

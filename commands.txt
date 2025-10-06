@@ -1,0 +1,10 @@
+❯ du -hs /Users/yanniquendingwan/Ethereum/data/reth
+232G	/Users/yanniquendingwan/Ethereum/data/reth
+
+❯ du -hs /Users/yanniquendingwan/Ethereum/data/sepolia
+249G	/Users/yanniquendingwan/Ethereum/data/sepolia
+
+
+rsync -avh --progress \
+  "/Users/yanniquendingwan/Ethereum/data/reth/" \
+  "/Volumes/SamsungSSD990PRO/Ethereum/reth-mainnet/"

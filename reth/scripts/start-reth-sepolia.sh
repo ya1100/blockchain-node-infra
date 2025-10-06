@@ -3,11 +3,11 @@ set -euo pipefail
 
 ### Paths (edit if needed)
 REPO_DIR="/Users/yanniquendingwan/blockchain/blockchain-node-infra/reth"
-PRUNE_CONFIG="$REPO_DIR/config/reth-sepolia.toml"   # optional; used if present
+#PRUNE_CONFIG="$REPO_DIR/config/reth-sepolia.toml"   # optional; used if present
 
 #SSD_DIR="/Users/yanniquendingwan/Ethereum/data/sepolia/reth"   # hot DB on internal SSD
-SSD_DIR="/Volumes/SeagateHDD1/reth-db-sepolia"   # hot DB on internal HDD
-HDD_STATIC="/Volumes/SeagateHDD1/reth-static-sepolia"          # immutable static files on HDD
+SSD_DIR="/Volumes/SamsungSSD990PRO/Ethereum/reth-sepolia"   # hot DB on internal HDD
+HDD_STATIC="/Volumes/SeagateHDD1/sepolia/reth-static-sepolia"          # immutable static files on HDD
 LOG_DIR="/Users/yanniquendingwan/Ethereum/logs/reth"
 JWT_SECRET="/Users/yanniquendingwan/secrets/jwt.hex"
 
@@ -15,7 +15,7 @@ JWT_SECRET="/Users/yanniquendingwan/secrets/jwt.hex"
 CHAIN="sepolia"
 HTTP_ADDR="127.0.0.1"; HTTP_PORT="18545"
 WS_ADDR="127.0.0.1";   WS_PORT="18546"
-AUTH_ADDR="127.0.0.1"; AUTH_PORT="18551"   # Engine API for Lighthouse (Sepolia)
+AUTH_ADDR="127.0.0.1"; AUTH_PORT="18551"    # Engine API for Lighthouse (Sepolia)
 P2P_PORT="30305"                            # libp2p TCP
 DISC_PORT="30305"                           # discovery (UDP) — MUST NOT be 30303
 
@@ -54,15 +54,14 @@ echo "[i]   ws rpc           : ws://$WS_ADDR:$WS_PORT"
 echo "[i]   p2p/discovery    : $P2P_PORT / $DISC_PORT"
 
 # Include --config only if the file exists
-CONFIG_ARGS=()
-if [ -f "$PRUNE_CONFIG" ]; then
-  CONFIG_ARGS=(--config "$PRUNE_CONFIG")
-fi
+#CONFIG_ARGS=()
+#if [ -f "$PRUNE_CONFIG" ]; then
+#  CONFIG_ARGS=(--config "$PRUNE_CONFIG")
+#fi
 #"${CONFIG_ARGS[@]}" \
 
 nohup $CAFFEINATE reth node \
   --full \
-  --config "$PRUNE_CONFIG" \
   --chain "$CHAIN" \
   --datadir "$SSD_DIR" \
   --datadir.static-files "$HDD_STATIC" \

@@ -3,8 +3,9 @@ set -euo pipefail
 
 ### Paths (edit if needed)
 REPO_DIR="/Users/yanniquendingwan/Ethereum/lighthouse"
-#DATA_DIR="/Volumes/SeagateHDD1/lighthouse-mainnet"          # old HDD path (kept for reference)
-DATA_DIR="/Users/yanniquendingwan/Ethereum/data/lighthouse"   # SSD (we'll nest by network)
+#DATA_DIR="/Volumes/SeagateHDD1/lighthouse-mainnet"                 # old HDD path (kept for reference)
+DATA_DIR="/Users/yanniquendingwan/Ethereum/data/lighthouse"        # SSD (we'll nest by network)
+#DATA_DIR="/Volumes/SamsungSSD990PRO/Ethereum/lighthouse-mainnet"   # SSD (external SDD, SamsungSSD990PRO)
 LOG_DIR="/Users/yanniquendingwan/Ethereum/logs/lighthouse"
 JWT_SECRET="/Users/yanniquendingwan/secrets/jwt.hex"
 NETWORK="mainnet"
@@ -53,7 +54,7 @@ sleep 3
 # Control via env:
 #   THRESHOLD_GB: purge if beacon dir > this size (default 50 GB)
 #   FORCE_PURGE=true: force purge regardless of size
-THRESHOLD_GB="${THRESHOLD_GB:-50}"
+THRESHOLD_GB="${THRESHOLD_GB:-200}"
 FORCE_PURGE="${FORCE_PURGE:-false}"
 
 BEACON_DIR="$DATA_DIR/$NETWORK/beacon"

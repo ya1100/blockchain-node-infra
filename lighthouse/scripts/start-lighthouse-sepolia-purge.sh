@@ -3,8 +3,8 @@ set -euo pipefail
 
 ### Paths (edit if needed)
 REPO_DIR="/Users/yanniquendingwan/Ethereum/lighthouse"
-# HDD example (kept for reference): /Volumes/SeagateHDD1/lighthouse-sepolia
 DATA_DIR="/Users/yanniquendingwan/Ethereum/data/lighthouse"   # SSD (we'll nest by network)
+#DATA_DIR="/Volumes/SamsungSSD990PRO/Ethereum/lighthouse-sepolia"    # SSD (external SDD, SamsungSSD990PRO)
 LOG_DIR="/Users/yanniquendingwan/Ethereum/logs/lighthouse"
 JWT_SECRET="/Users/yanniquendingwan/secrets/jwt.hex"
 NETWORK="sepolia"
@@ -16,7 +16,7 @@ EXEC_ENDPOINT="${EXEC_ENDPOINT:-http://localhost:18551}"
 # Sepolia-specific ports to avoid mainnet collisions
 HTTP_ADDR="127.0.0.1"; HTTP_PORT="15052"   # REST (mainnet uses 5052)
 P2P_PORT="9010"                            # libp2p TCP/UDP + discv5
-QUIC_PORT="9011"                           # QUIC UDP (mainnet commonly on 9001)
+QUIC_PORT="9012"                           # QUIC UDP (mainnet commonly on 9001)
 
 mkdir -p "$DATA_DIR" "$LOG_DIR" "$(dirname "$JWT_SECRET")"
 

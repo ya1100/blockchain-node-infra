@@ -97,4 +97,4 @@ done
 log "WARN: REST did not respond within 60s; check logs at /Users/yanniquendingwan/Ethereum/logs/lighthouse/lighthouse-${NETWORK}.out"
 exit 0
 
-#0 */4 * * * /bin/bash -lc '/Users/yanniquendingwan/blockchain/blockchain-node-infra/lighthouse/scripts/lh-mainnet-trim.sh >> /Users/yanniquendingwan/Ethereum/logs/lh-mainnet-trim.cron.log 2>&1'
+#0 */4 * * * /bin/bash -lc '/Users/yanniquendingwan/blockchain/blockchain-node-infra/lighthouse/scripts/lh-mainnet-trim.sh >> /Users/yanniquendingwan/Ethereum/lighthouse/logs/lh-mainnet-trim.cron.log 2>&1'
