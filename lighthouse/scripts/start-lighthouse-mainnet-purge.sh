@@ -38,11 +38,12 @@ LIGHTHOUSE_BIN="$HOME/.cargo/bin/lighthouse"
 
 ### Pull latest stable branch and update
 echo "[i] Updating Lighthouse to latest stable version..."
+BRANCH="release-v8.0"
 PREV_DIR="$PWD"
 cd "$REPO_DIR"
 git fetch origin
-git checkout stable
-git pull --ff-only origin stable
+git checkout $BRANCH
+git pull --ff-only origin $BRANCH
 cd "$PREV_DIR"
 
 ### Stop only mainnet BN (avoid killing Sepolia)
@@ -92,7 +93,6 @@ nohup $CAFFEINATE "$LIGHTHOUSE_BIN" bn \
   --execution-jwt "$JWT_SECRET" \
   --checkpoint-sync-url "$CHECKPOINT_URL" \
   --prune-payloads true \
-  --disable-deposit-contract-sync \
   --debug-level "$DEBUG_LEVEL" \
   --http \
   --http-address "$HTTP_ADDR" \

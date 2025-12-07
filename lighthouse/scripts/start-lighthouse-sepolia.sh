@@ -3,8 +3,8 @@ set -euo pipefail
 
 ### Paths (edit if needed)
 REPO_DIR="/Users/yanniquendingwan/Ethereum/lighthouse"
-#DATA_DIR="/Users/yanniquendingwan/Ethereum/data/lighthouse"   # SSD (we'll nest by network)
-DATA_DIR="/Volumes/SamsungSSD990PRO/Ethereum/lighthouse-sepolia"    # SSD (external SDD, SamsungSSD990PRO)
+DATA_DIR="/Users/yanniquendingwan/Ethereum/data/lighthouse"   # SSD (we'll nest by network)
+#DATA_DIR="/Volumes/SamsungSSD990PRO/Ethereum/lighthouse-sepolia"    # SSD (external SDD, SamsungSSD990PRO)
 LOG_DIR="/Users/yanniquendingwan/Ethereum/logs/lighthouse"
 JWT_SECRET="/Users/yanniquendingwan/secrets/jwt.hex"
 NETWORK="sepolia"
@@ -35,6 +35,7 @@ CAFFEINATE=""
 if command -v caffeinate >/dev/null 2>&1; then CAFFEINATE="caffeinate -dimsu"; fi
 
 LIGHTHOUSE_BIN="$HOME/.cargo/bin/lighthouse"
+echo $LIGHTHOUSE_BIN
 
 echo "[i] Updating Lighthouse to latest stable version..."
 PREV_DIR="$PWD"

@@ -16,7 +16,7 @@ EXEC_ENDPOINT="${EXEC_ENDPOINT:-http://localhost:18551}"
 # Sepolia-specific ports to avoid mainnet collisions
 HTTP_ADDR="127.0.0.1"; HTTP_PORT="15052"   # REST (mainnet uses 5052)
 P2P_PORT="9010"                            # libp2p TCP/UDP + discv5
-QUIC_PORT="9012"                           # QUIC UDP (mainnet commonly on 9001)
+QUIC_PORT="9011"                           # QUIC UDP (mainnet commonly on 9001)
 
 mkdir -p "$DATA_DIR" "$LOG_DIR" "$(dirname "$JWT_SECRET")"
 
@@ -52,7 +52,7 @@ sleep 3
 # Control via env:
 #   THRESHOLD_GB: purge if beacon dir > this size (default 20 GB)
 #   FORCE_PURGE=true: force purge regardless of size
-THRESHOLD_GB="${THRESHOLD_GB:-20}"
+THRESHOLD_GB="${THRESHOLD_GB:-100}"
 FORCE_PURGE="${FORCE_PURGE:-false}"
 
 BEACON_DIR="$DATA_DIR/$NETWORK/beacon"
@@ -71,7 +71,11 @@ else
 fi
 
 ### Checkpoint URL for Sepolia
-CHECKPOINT_URL="https://checkpoint-sync.sepolia.ethpandaops.io"
+#CHECKPOINT_URL="https://sepolia.beaconstate.info"
+CHECKPOINT_URL="https://sepolia.checkpoint-sync.ethdevops.io"
+#CHECKPOINT_URL="https://beaconstate-sepolia.chainsafe.io"
+#CHECKPOINT_URL="https://checkpoint-sync.sepolia.ethpandaops.io"
+#CHECKPOINT_URL="https://sepolia.beaconcha.in/slot/SLOT"
 
 ### Start Lighthouse beacon node
 LOG_FILE="$LOG_DIR/lighthouse-$NETWORK.out"
@@ -92,7 +96,6 @@ nohup $CAFFEINATE "$LIGHTHOUSE_BIN" bn \
   --execution-jwt "$JWT_SECRET" \
   --checkpoint-sync-url "$CHECKPOINT_URL" \
   --prune-payloads true \
-  --disable-deposit-contract-sync \
   --debug-level "$DEBUG_LEVEL" \
   --http \
   --http-address "$HTTP_ADDR" \
